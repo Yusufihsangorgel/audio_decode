@@ -185,7 +185,7 @@ jobs:
       - name: Build the release APK
         if: matrix.target == 'android'
         working-directory: ${{ runner.temp }}/compat_app
-        run: sh "$GITHUB_WORKSPACE/tool/ci/retry_network.sh" flutter build apk --release
+        run: sh "$GITHUB_WORKSPACE/tool/ci/retry_network.sh" flutter build apk --release -v
 
       # Saved only from main and only when the restore missed. Two rows with
       # one key can both miss. The second save then logs a warning and
@@ -277,7 +277,7 @@ jobs:
         working-directory: ${{ runner.temp }}/compat_app
         run: >-
           sh "$GITHUB_WORKSPACE/tool/ci/retry_network.sh"
-          flutter build apk --debug --target-platform android-x64
+          flutter build apk --debug --target-platform android-x64 -v
 
       - name: Enable KVM
         run: |
